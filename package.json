@@ -1,0 +1,66 @@
+{
+  "name": "@noahnu/orm",
+  "version": "0.0.0",
+  "type": "module",
+  "description": "A simple ORM for Postgres",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/noahnu/orm.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org/",
+    "bin": {
+      "orm": "./dist/cli.mjs"
+    },
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "./errors": {
+        "types": "./dist/errors.d.mts",
+        "default": "./dist/errors.mjs"
+      }
+    },
+    "imports": {
+      "#core/*": "./src/core/*.mjs"
+    }
+  },
+  "bin": "./src/cli.mts",
+  "exports": {
+    ".": "./src/index.mts",
+    "./errors": "./src/errors.mts"
+  },
+  "imports": {
+    "#core/*": "./src/core/*.mts"
+  },
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "format:ci": "oxfmt --check",
+    "lint:ci": "oxlint --format=github",
+    "lint": "oxfmt && oxlint --fix",
+    "typecheck": "tsgo --noEmit",
+    "dev:cli": "tsx --tsconfig=./tsconfig.build.json src/cli.mts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.2",
+    "@types/pg": "^8.20.0",
+    "@types/pg-cursor": "^2.7.2",
+    "@typescript/native-preview": "^7.0.0-dev.20260607.1",
+    "@vitest/coverage-v8": "^4.1.8",
+    "oxfmt": "^0.53.0",
+    "oxlint": "^1.68.0",
+    "oxlint-tsgolint": "^0.23.0",
+    "tsx": "^4.22.4",
+    "vitest": "^4.1.8"
+  },
+  "packageManager": "yarn@4.16.0+sha512.5374c94eb4ef6aa8188fb112f20c1aa6569f248d676c5e576e1fd2a1a4d8d87a96df65d9dfe1c2a0252cbe38bda46cf18d955005b81b43cc7607a5c9d56fd2b6",
+  "dependencies": {
+    "pg": "^8.21.0",
+    "pg-cursor": "^2.20.0",
+    "pino": "^10.3.1"
+  }
+}
